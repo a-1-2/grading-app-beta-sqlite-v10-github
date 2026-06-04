@@ -1,0 +1,20 @@
+{
+    "name": "grading-app-beta-sqlite",
+    "version": "2.0.10",
+    "private": true,
+    "description": "Trang web local chấm điểm bài thi, dùng SQLite local, clean data, autosave, backup, restore và xuất/nhập Excel .xlsx",
+    "scripts": {
+        "start": "node script.js",
+        "server": "nodemon script.js",
+        "browser": "browser-sync start --proxy http://127.0.0.1:3000 --files \"*.html, *.css, *.js\" --port 3001",
+        "dev": "concurrently \"npm run server\" \"npm run browser\""
+    },
+    "dependencies": {
+        "sql.js": "^1.13.0"
+    },
+    "devDependencies": {
+        "browser-sync": "^3.0.4",
+        "concurrently": "^10.0.3",
+        "nodemon": "^3.1.14"
+    }
+}

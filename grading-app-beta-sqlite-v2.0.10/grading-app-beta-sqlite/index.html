@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chấm điểm bài thi theo trường - lớp - kỹ năng</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="topbar-title">
+                <p class="eyebrow">Local grading app</p>
+                <h1>Chấm điểm bài thi theo trường, lớp và kỹ năng</h1>
+            </div>
+            <div class="topbar-actions compact-export-actions">
+                <label for="importExcelInput" id="excelDropZone" class="btn btn-secondary import-btn excel-drop-zone" title="Bấm để chọn file hoặc kéo thả file Excel vào đây">Nhập / Kéo thả Excel</label>
+                <input id="importExcelInput" class="visually-hidden-file" type="file" multiple
+                    accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+
+                <div class="export-control">
+                    <label class="field export-field">
+                        <span>Chọn loại file xuất</span>
+                        <select id="exportModeSelect">
+                            <optgroup label="Bảng điểm">
+                                <option value="current-skill">Kỹ năng đang chọn</option>
+                                <option value="current-class" selected>Lớp đang chọn</option>
+                                <option value="current-grade">Khối đang chọn</option>
+                                <option value="current-school">Trường đang chọn</option>
+                                <option value="all-data">Tất cả dữ liệu</option>
+                            </optgroup>
+                            <optgroup label="Tổng kết">
+                                <option value="summary-I">Tổng kết HK I</option>
+                                <option value="summary-II">Tổng kết HK II</option>
+                                <option value="summary-YEAR">Tổng kết cả năm</option>
+                            </optgroup>
+                        </select>
+                    </label>
+                    <button id="exportExcelBtn" class="btn btn-primary">Xuất Excel</button>
+                    <button id="openRestoreCenterBtn" class="btn btn-secondary">Backup / Restore</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-layout">
+            <section class="panel left-panel">
+                <div class="left-scroll">
+                    <div class="panel-head compact-head">
+                        <div>
+                            <h2>Thiết lập chấm bài</h2>
+                            <p id="storageHint" class="panel-note"></p>
+                        </div>
+                    </div>
+
+                    <div class="setup-card">
+                        <div class="setup-title-row">
+                            <h3>Trường và lớp</h3>
+                            <div class="mini-actions">
+                                <button type="button" id="addSchoolBtn" class="mini-btn">+ Trường</button>
+                                <button type="button" id="deleteSchoolBtn" class="mini-btn danger">Xóa</button>
+                            </div>
+                        </div>
+
+                        <label class="field">
+                            <span>Tên trường</span>
+                            <select id="schoolSelect"></select>
+                        </label>
+
+                        <div class="grid two-col">
+                            <label class="field">
+                                <span>Khối lớp</span>
+                                <select id="gradeSelect"></select>
+                            </label>
+
+                            <label class="field">
+                                <span>Lớp</span>
+                                <select id="classSelect"></select>
+                            </label>
+                        </div>
+
+                        <div class="mini-actions grade-actions">
+                            <button type="button" id="addGradeBtn" class="mini-btn">+ Khối</button>
+                            <button type="button" id="editGradeBtn" class="mini-btn">Sửa khối</button>
+                            <button type="button" id="deleteGradeBtn" class="mini-btn danger">Xóa khối</button>
+                        </div>
+
+                        <div class="action-row compact-actions">
+                            <button type="button" id="addClassBtn" class="btn btn-secondary">Thêm lớp cho trường
+                                này</button>
+                            <button type="button" id="deleteClassBtn" class="btn btn-danger">Xóa lớp đang chọn</button>
+                        </div>
+                    </div>
+
+
+
+                    <div class="setup-card roster-card">
+                        <div class="setup-title-row">
+                            <h3>Danh sách lớp cố định</h3>
+                            <div class="mini-actions">
+                                <button type="button" id="addRosterStudentBtn" class="mini-btn">+ Học sinh</button>
+                                <button type="button" id="importRosterBtn" class="mini-btn">Nhập DS</button>
+                                <label for="importRosterExcelInput" class="mini-btn roster-import-label">Nhập Excel</label>
+                                <input id="importRosterExcelInput" class="visually-hidden-file" type="file" multiple accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                                <button type="button" id="clearRosterBtn" class="mini-btn danger">Xóa DS</button>
+                            </div>
+                        </div>
+                        <p id="rosterMeta" class="panel-note">Chọn lớp để xem danh sách học sinh.</p>
+                        <div id="rosterList" class="roster-list-scroll">
+                            <div class="empty-state roster-empty">Chưa có danh sách học sinh.</div>
+                        </div>
+                    </div>
+
+                    <div class="setup-card">
+                        <div class="setup-title-row">
+                            <h3>Thông tin bài làm</h3>
+                            <div class="mini-actions">
+                                <button type="button" id="addTestBtn" class="mini-btn">+ Bài</button>
+                                <button type="button" id="editTestBtn" class="mini-btn">Sửa bài</button>
+                                <button type="button" id="deleteTestBtn" class="mini-btn danger">Xóa bài</button>
+                            </div>
+                        </div>
+
+                        <div class="grid two-col">
+                            <label class="field">
+                                <span>Học kỳ đang chấm</span>
+                                <select id="semesterSelect">
+                                    <option value="I">Học kỳ I</option>
+                                    <option value="II">Học kỳ II</option>
+                                </select>
+                            </label>
+
+                            <label class="field">
+                                <span>Tên bài làm đang chấm</span>
+                                <select id="testSelect"></select>
+                            </label>
+                        </div>
+
+                        <div class="grid two-col">
+                            <label class="field">
+                                <span>Ngày làm bài</span>
+                                <input id="examDateInput" type="text" inputmode="numeric" placeholder="dd/mm/yyyy" />
+                            </label>
+                            <label class="field">
+                                <span>Hệ số điểm</span>
+                                <input id="scoreCoefficientInput" type="number" min="0" step="0.25" placeholder="Ví dụ: 1, 2, 3" />
+                            </label>
+                        </div>
+
+                        <div class="setup-title-row nested-title-row">
+                            <h3>Kỹ năng trong bài làm</h3>
+                            <div class="mini-actions">
+                                <button type="button" id="addSkillBtn" class="mini-btn">+ Kỹ năng</button>
+                                <button type="button" id="deleteSkillBtn" class="mini-btn danger">Xóa kỹ năng</button>
+                            </div>
+                        </div>
+
+                        <label class="field">
+                            <span>Kỹ năng đang chấm</span>
+                            <select id="skillSelect"></select>
+                        </label>
+
+                        <p id="selectedTestMeta" class="panel-note test-meta">Chưa chọn học kỳ hoặc bài làm</p>
+                    </div>
+
+                    <form id="scoreForm" autocomplete="off">
+                        <label class="field student-field">
+                            <span>Họ và tên học sinh</span>
+                            <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Hoàng Minh" maxlength="80" />
+                        </label>
+
+                        <div class="status-checks form-status-checks">
+                            <label class="check-field">
+                                <input id="absentCheckbox" type="checkbox" />
+                                <span>Học sinh vắng</span>
+                            </label>
+                            <label class="check-field">
+                                <input id="makeupCheckbox" type="checkbox" />
+                                <span>Đã làm bù</span>
+                            </label>
+                        </div>
+
+                        <div id="partScoreList" class="part-score-list"></div>
+
+                        <div class="total-card compact-total-card">
+                            <div>
+                                <span>Tổng điểm</span>
+                                <strong id="totalScore">0</strong>
+                            </div>
+                        </div>
+
+                        <div class="action-row">
+                            <button type="submit" id="saveBtn" class="btn btn-primary btn-wide">Lưu học sinh</button>
+                            <button type="button" id="resetFormBtn" class="btn btn-secondary">Làm mới form</button>
+                        </div>
+
+                        <div class="action-row single-action">
+                            <button type="button" id="clearSkillBtn" class="btn btn-danger">Xóa điểm kỹ năng đang
+                                chọn</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="panel right-panel">
+                <div class="right-scroll-shell">
+                    <div class="right-top-grid">
+                        <section class="config-card">
+                            <div class="panel-head compact-head">
+                                <div>
+                                    <h2>Cấu hình part</h2>
+                                    <p id="currentConfigLabel" class="panel-note">Chưa chọn lớp</p>
+                                </div>
+                                <button type="button" id="addPartBtn" class="btn btn-secondary small-btn">+ Thêm
+                                    part</button>
+                            </div>
+
+                            <div id="partsConfigList" class="parts-config-list"></div>
+                        </section>
+
+                        <section class="stats-grid">
+                            <div class="stat-card">
+                                <span>Số học sinh</span>
+                                <strong id="studentCount">0</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span>Điểm trung bình</span>
+                                <strong id="averageScore">0</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span>Cao nhất</span>
+                                <strong id="highestScore">0</strong>
+                            </div>
+                            <div class="stat-card">
+                                <span>Thấp nhất</span>
+                                <strong id="lowestScore">0</strong>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="table-section-head">
+                        <div>
+                            <h2>Danh sách điểm</h2>
+                            <p id="currentClassLabel" class="panel-note">Chưa chọn lớp</p>
+                        </div>
+                        <div class="toolbar">
+                            <label class="field small-field">
+                                <span>Kiểu xem</span>
+                                <select id="scoreViewModeSelect">
+                                    <option value="test">Theo từng bài làm</option>
+                                    <option value="semester-summary">Tổng kết học kỳ</option>
+                                    <option value="year-summary">Tổng kết cả năm</option>
+                                </select>
+                            </label>
+                            <label class="field small-field">
+                                <span>Học kỳ</span>
+                                <select id="scoreViewSemesterSelect">
+                                    <option value="I">HK I</option>
+                                    <option value="II">HK II</option>
+                                </select>
+                            </label>
+                            <label class="field small-field score-sheet-field">
+                                <span>Sheet bài làm</span>
+                                <select id="scoreSheetSelect"></select>
+                            </label>
+                            <label class="field small-field">
+                                <span>Sắp xếp</span>
+                                <select id="sortModeSelect">
+                                    <option value="given">Theo tên</option>
+                                    <option value="full">Theo họ tên đầy đủ</option>
+                                </select>
+                            </label>
+                            <label class="field small-field search-field">
+                                <span>Tìm nhanh</span>
+                                <input id="searchInput" type="text" placeholder="Tìm theo tên học sinh" />
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="scoreTable">
+                            <thead id="scoreTableHead"></thead>
+                            <tbody id="scoreTableBody">
+                                <tr>
+                                    <td class="empty-state">Chọn trường, lớp và kỹ năng để bắt đầu chấm điểm.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="restoreModal" class="modal-backdrop hidden" aria-hidden="true">
+        <div class="modal-card restore-card" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle">
+            <div class="modal-head">
+                <div>
+                    <h2 id="restoreModalTitle">Backup / Restore Center</h2>
+                    <p id="restoreDataInfo" class="panel-note">Quản lý backup, thùng rác và khôi phục dữ liệu đã xóa.</p>
+                </div>
+                <button type="button" id="closeRestoreCenterBtn" class="icon-btn">Đóng</button>
+            </div>
+
+            <div class="restore-toolbar">
+                <button type="button" id="createManualBackupBtn" class="btn btn-secondary">Tạo backup thủ công</button>
+                <button type="button" id="refreshRestoreCenterBtn" class="btn btn-secondary">Làm mới danh sách</button>
+                <button type="button" id="selectVisibleTrashBtn" class="btn btn-secondary">Chọn dữ liệu đang lọc</button>
+                <button type="button" id="clearTrashSelectionBtn" class="btn btn-secondary">Bỏ chọn</button>
+                <button type="button" id="restoreSelectedTrashBtn" class="btn btn-primary">Restore dữ liệu đã chọn</button>
+            </div>
+
+            <div class="restore-grid">
+                <section class="restore-section">
+                    <div class="section-head-row">
+                        <h3>Thùng rác dữ liệu đã xóa</h3>
+                        <span id="trashCountBadge" class="badge">0 mục</span>
+                    </div>
+                    <div class="restore-filters">
+                        <label class="field">
+                            <span>Tìm dữ liệu cần restore</span>
+                            <input id="restoreSearchInput" type="text" placeholder="Tìm học sinh, lớp, bài làm, kỹ năng, trường..." />
+                        </label>
+                        <label class="field">
+                            <span>Loại dữ liệu</span>
+                            <select id="restoreTypeFilter">
+                                <option value="all">Tất cả</option>
+                                <option value="student-record">Điểm học sinh</option>
+                                <option value="metadata">Trường / khối / lớp / bài / kỹ năng</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="trash-table-wrap">
+                        <table class="restore-table">
+                            <thead>
+                                <tr>
+                                    <th class="numeric">Chọn</th>
+                                    <th>Thời gian xóa</th>
+                                    <th>Loại</th>
+                                    <th>Ngữ cảnh</th>
+                                    <th>Học sinh</th>
+                                    <th class="numeric">Điểm</th>
+                                    <th>Lý do</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trashTableBody">
+                                <tr><td colspan="7" class="empty-state">Chưa tải thùng rác.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="restore-section backup-section">
+                    <div class="section-head-row">
+                        <h3>Backup toàn bộ dữ liệu</h3>
+                        <span id="backupCountBadge" class="badge">0 bản</span>
+                    </div>
+                    <p class="panel-note">Dùng khi cần quay lại toàn bộ dữ liệu tại một thời điểm cũ. Trước khi restore full backup, server sẽ tự tạo thêm một backup hiện tại.</p>
+                    <div class="backup-list" id="backupList">
+                        <div class="empty-state">Chưa tải danh sách backup.</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

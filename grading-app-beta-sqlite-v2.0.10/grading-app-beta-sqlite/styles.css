@@ -1,0 +1,1813 @@
+:root {
+    --bg: #f4f7fb;
+    --panel: #ffffff;
+    --panel-soft: #f8fbff;
+    --line: #d9e2f1;
+    --line-2: #ebf0f7;
+    --text: #17324d;
+    --muted: #60758d;
+    --primary: #2563eb;
+    --primary-2: #1d4ed8;
+    --danger: #dc2626;
+    --danger-2: #991b1b;
+    --success: #047857;
+    --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    --shadow-soft: 0 10px 24px rgba(15, 23, 42, 0.06);
+    --radius: 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #edf4ff 0%, var(--bg) 100%);
+    color: var(--text);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    user-select: none;
+}
+
+.page-shell {
+    max-width: 1760px;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    flex: 0 0 auto;
+}
+
+.topbar-title {
+    min-width: 0;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+}
+
+h1 {
+    font-size: 22px;
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: 18px;
+}
+
+h3 {
+    font-size: 15px;
+}
+
+.topbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+}
+
+.import-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visually-hidden-file {
+    display: none;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 430px minmax(0, 1fr);
+    gap: 10px;
+    min-height: 0;
+    flex: 1 1 auto;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    min-height: 0;
+}
+
+.left-panel,
+.right-panel {
+    height: 100%;
+    overflow: hidden;
+}
+
+.left-scroll {
+    height: 100%;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px 14px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.right-scroll-shell {
+    height: 100%;
+    min-height: 0;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-head,
+.setup-title-row,
+.table-section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.compact-head {
+    margin-bottom: 8px;
+}
+
+.panel-note,
+.muted,
+.storage-note {
+    color: var(--muted);
+}
+
+.panel-note {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.grid {
+    display: grid;
+    gap: 9px;
+}
+
+.two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.setup-card,
+.config-card {
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    box-shadow: var(--shadow-soft);
+    padding: 12px;
+}
+
+.setup-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field span,
+.field-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2e4967;
+}
+
+input,
+select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    border-radius: 13px;
+    padding: 10px 12px;
+    outline: none;
+    min-height: 40px;
+    transition: 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+input:disabled,
+select:disabled {
+    background: #f5f7fb;
+    color: #98a9ba;
+    cursor: not-allowed;
+}
+
+.btn,
+.mini-btn,
+.icon-btn {
+    border: none;
+    cursor: pointer;
+    font-weight: 800;
+    transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover,
+.mini-btn:hover,
+.icon-btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active,
+.mini-btn:active,
+.icon-btn:active {
+    transform: translateY(0);
+}
+
+.btn {
+    border-radius: 14px;
+    padding: 11px 14px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-2);
+}
+
+.btn-secondary {
+    background: #eef3ff;
+    color: #273f72;
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: var(--danger-2);
+}
+
+.btn-wide {
+    width: 100%;
+}
+
+.small-btn {
+    padding: 9px 12px;
+    white-space: nowrap;
+}
+
+.mini-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.mini-btn {
+    background: #eef6ff;
+    color: var(--primary-2);
+    border: 1px solid #dbeafe;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.mini-btn.danger {
+    background: #fff1f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.compact-actions {
+    margin-top: 2px;
+}
+
+.single-action {
+    grid-template-columns: 1fr;
+}
+
+#scoreForm {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: auto;
+    flex: 0 0 auto;
+    overflow: visible;
+}
+
+.student-field {
+    flex: 0 0 auto;
+}
+
+.part-score-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: auto;
+    flex: 0 0 auto;
+    overflow: visible;
+}
+
+.part-score-card,
+.total-card {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 118px 90px;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid var(--line-2);
+    border-radius: 17px;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
+}
+
+.part-score-card h3 {
+    font-size: 15px;
+}
+
+.part-score-card p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.inline-field input {
+    text-align: center;
+    font-weight: 800;
+}
+
+.score-box {
+    border-radius: 14px;
+    padding: 10px 8px;
+    background: #eef6ff;
+    text-align: center;
+}
+
+.score-box span,
+.total-card span,
+.stat-card span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.score-box strong,
+.total-card strong,
+.stat-card strong {
+    font-size: 20px;
+}
+
+.total-card {
+    grid-template-columns: 1fr;
+    align-items: center;
+}
+
+.right-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(420px, 0.8fr);
+    gap: 10px;
+    flex: 0 0 auto;
+    min-height: 0;
+}
+
+.config-card {
+    min-height: 0;
+    max-height: clamp(260px, 34vh, 420px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.parts-config-list {
+    overflow: auto;
+    min-height: 0;
+    max-height: 100%;
+    display: grid;
+    gap: 8px;
+    padding-right: 3px;
+}
+
+.part-config-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) 96px 96px 76px;
+    gap: 8px;
+    align-items: end;
+    border: 1px solid #e3ebf6;
+    border-radius: 15px;
+    background: #fff;
+    padding: 9px;
+}
+
+.part-config-row input {
+    min-height: 36px;
+    padding: 8px 10px;
+}
+
+.icon-btn {
+    border: 1px solid #d8e1ef;
+    background: #fff;
+    color: #27405e;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+.icon-btn.danger {
+    color: #b91c1c;
+    background: #fff5f5;
+    border-color: #fecaca;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    min-height: 0;
+}
+
+.stat-card {
+    background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+    border: 1px solid #e1ebfb;
+    border-radius: 17px;
+    padding: 12px;
+}
+
+.table-section-head {
+    margin-top: 10px;
+    margin-bottom: 8px;
+    flex: 0 0 auto;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: end;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.small-field {
+    min-width: 150px;
+}
+
+.search-field {
+    min-width: 230px;
+}
+
+.table-wrap {
+    overflow: auto;
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background: #f7faff;
+    z-index: 1;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line-2);
+    text-align: left;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+th {
+    font-size: 13px;
+    color: #365173;
+    white-space: nowrap;
+}
+
+.numeric {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.total-pill {
+    display: inline-block;
+    min-width: 70px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #ecfeff;
+    color: #155e75;
+    font-weight: 800;
+}
+
+.row-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 34px 18px;
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: rgba(19, 35, 58, 0.95);
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: 0.25s ease;
+    box-shadow: var(--shadow);
+    max-width: min(440px, calc(100vw - 32px));
+    z-index: 20;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.left-scroll::-webkit-scrollbar,
+.parts-config-list::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.left-scroll::-webkit-scrollbar-thumb,
+.parts-config-list::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb {
+    background: #c7d5ea;
+    border-radius: 999px;
+}
+
+.left-scroll::-webkit-scrollbar-track,
+.parts-config-list::-webkit-scrollbar-track,
+.table-wrap::-webkit-scrollbar-track {
+    background: #eef3fb;
+    border-radius: 999px;
+}
+
+@media (max-width: 1280px) {
+
+    html,
+    body {
+        overflow: auto;
+    }
+
+    .page-shell {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel,
+    .right-panel {
+        height: auto;
+    }
+
+    .left-scroll,
+    .right-scroll-shell {
+        height: auto;
+        overflow: visible;
+    }
+
+    .right-top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .config-card {
+        max-height: none;
+    }
+
+    .table-wrap {
+        min-height: 460px;
+    }
+}
+
+@media (max-width: 780px) {
+    .page-shell {
+        padding: 8px;
+    }
+
+    .topbar,
+    .table-section-head,
+    .panel-head,
+    .setup-title-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .topbar-actions,
+    .toolbar,
+    .mini-actions {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .topbar-actions .btn,
+    .mini-actions .mini-btn,
+    .toolbar .field {
+        flex: 1 1 auto;
+    }
+
+    .two-col,
+    .action-row,
+    .part-score-card,
+    .part-config-row,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        min-width: 900px;
+    }
+}
+
+@media (max-height: 840px) and (min-width: 1281px) {
+    .page-shell {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .topbar {
+        padding: 9px 12px;
+    }
+
+    h1 {
+        font-size: 19px;
+    }
+
+    .left-scroll,
+    .right-scroll-shell {
+        padding: 12px;
+    }
+
+    .setup-card,
+    .config-card,
+    .part-score-card,
+    .total-card,
+    .stat-card {
+        padding: 9px 10px;
+    }
+
+    .btn {
+        padding: 10px 12px;
+    }
+
+    .config-card {
+        max-height: clamp(260px, 36vh, 420px);
+    }
+}
+
+.grade-actions {
+    justify-content: flex-start;
+    margin-top: -2px;
+}
+.hidden {
+    display: none !important;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(8px);
+}
+
+.modal-card {
+    width: min(1280px, 96vw);
+    max-height: 92vh;
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line-2);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.restore-card {
+    min-height: min(820px, 92vh);
+}
+
+.restore-toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line-2);
+    background: #fbfdff;
+}
+
+.restore-grid {
+    min-height: 0;
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 0.75fr);
+    gap: 12px;
+    padding: 14px 18px 18px;
+    overflow: hidden;
+}
+
+.restore-section {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    background: #fff;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.section-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    border-radius: 999px;
+    padding: 5px 9px;
+    background: #eef6ff;
+    color: var(--primary-2);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.restore-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 9px;
+}
+
+.trash-table-wrap {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: auto;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+}
+
+.restore-table {
+    min-width: 980px;
+}
+
+.restore-table td,
+.restore-table th {
+    font-size: 13px;
+    padding: 10px 9px;
+}
+
+.restore-context {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 230px;
+}
+
+.context-main {
+    font-weight: 800;
+    color: var(--text);
+}
+
+.context-sub {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.type-pill {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+    white-space: nowrap;
+    background: #eef3ff;
+    color: #273f72;
+}
+
+.type-pill.record {
+    background: #ecfeff;
+    color: #155e75;
+}
+
+.type-pill.metadata {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.backup-list {
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.backup-item {
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    padding: 10px;
+    background: #f8fbff;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+}
+
+.backup-title {
+    font-weight: 900;
+    color: var(--text);
+    word-break: break-word;
+}
+
+.backup-meta {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+@media (max-width: 980px) {
+    .restore-grid {
+        grid-template-columns: 1fr;
+        overflow: auto;
+    }
+
+    .backup-section {
+        min-height: 360px;
+    }
+
+    .restore-filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Compact export toolbar: replace many export buttons with one dropdown + one export action. */
+.compact-export-actions {
+    align-items: flex-end;
+}
+
+.export-control {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    min-width: min(460px, 100%);
+}
+
+.export-field {
+    min-width: 270px;
+}
+
+.export-field select {
+    min-height: 43px;
+}
+
+@media (max-width: 780px) {
+    .export-control {
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .export-field {
+        min-width: 0;
+    }
+}
+
+.roster-card {
+    border-color: #bfdbfe;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+}
+
+.status-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: end;
+    padding-top: 18px;
+}
+
+.check-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2e4967;
+    min-height: 28px;
+}
+
+.check-field input,
+.roster-check {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--primary);
+}
+
+.roster-mode-note {
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.roster-input,
+.roster-date-input {
+    min-width: 92px;
+    padding: 7px 8px;
+    min-height: 34px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.roster-date-input {
+    min-width: 138px;
+}
+
+.roster-score-input {
+    max-width: 92px;
+    font-weight: 800;
+}
+
+.roster-row-total {
+    display: inline-block;
+    min-width: 64px;
+    font-weight: 900;
+    color: #155e75;
+}
+
+.roster-name-cell {
+    min-width: 210px;
+    font-weight: 800;
+}
+
+.roster-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.roster-save-all.hidden {
+    display: none !important;
+}
+
+.excel-drop-zone.drag-over {
+    outline: 3px dashed var(--primary);
+    outline-offset: 3px;
+    background: #dbeafe;
+}
+
+.roster-import-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.roster-list-scroll {
+    max-height: 210px;
+    min-height: 130px;
+    overflow-y: auto;
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    background: #fff;
+    padding: 6px;
+}
+
+.roster-list-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto auto;
+    gap: 6px;
+    align-items: center;
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--line-2);
+}
+
+.roster-list-row:last-child {
+    border-bottom: 0;
+}
+
+.roster-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #eef6ff;
+    color: var(--primary-2);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.roster-student-name {
+    font-weight: 800;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nested-title-row {
+    margin-top: 2px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+}
+
+.form-status-checks {
+    justify-content: flex-start;
+}
+
+tr[data-roster-row]:not(.editing) .roster-input,
+tr[data-roster-row]:not(.editing) .roster-check {
+    background: #f5f7fb;
+    color: #6b7f95;
+}
+
+tr[data-roster-row].editing {
+    background: #f8fbff;
+}
+
+.score-sheet-field {
+    min-width: 220px;
+}
+
+@media (max-width: 780px) {
+    .roster-list-row {
+        grid-template-columns: 32px minmax(0, 1fr);
+    }
+    .roster-list-row .icon-btn {
+        grid-column: span 1;
+    }
+}
+
+/* v2.0.8 compact top toolbar and part configuration layout */
+.compact-export-actions {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.export-control {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+.export-field {
+    min-width: 230px;
+    max-width: 300px;
+}
+
+#openRestoreCenterBtn {
+    white-space: nowrap;
+}
+
+.parts-config-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 8px;
+    align-items: start;
+}
+
+.part-config-row {
+    grid-template-columns: minmax(105px, 1fr) 78px 82px 62px;
+    gap: 7px;
+    padding: 8px;
+    align-items: end;
+}
+
+.part-config-row .field span {
+    font-size: 11px;
+}
+
+.part-config-row input {
+    min-height: 34px;
+    padding: 7px 9px;
+}
+
+.part-config-row button {
+    padding: 7px 8px;
+    min-height: 34px;
+}
+
+.config-card {
+    max-height: clamp(190px, 26vh, 300px);
+}
+
+@media (max-width: 780px) {
+    .export-control {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .export-control .btn,
+    .export-field {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+
+    .parts-config-list,
+    .part-config-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* v2.0.9 desktop/laptop responsive scaling
+   Goal: keep the same desktop layout while resizing spacing, fonts, cards, and columns
+   fluidly across common PC/laptop screens. Phone layout is not the target here. */
+:root {
+    --ui-scale: clamp(0.86, 0.052vw, 1.18);
+    --page-pad-fluid: clamp(8px, 0.75vw, 20px);
+    --gap-fluid: clamp(8px, 0.62vw, 16px);
+    --card-pad-fluid: clamp(10px, 0.72vw, 18px);
+    --field-height-fluid: clamp(34px, 2.2vw, 48px);
+    --input-pad-y-fluid: clamp(7px, 0.52vw, 12px);
+    --input-pad-x-fluid: clamp(9px, 0.68vw, 16px);
+    --left-col-fluid: clamp(350px, 24vw, 540px);
+    --stat-col-fluid: clamp(330px, 24vw, 520px);
+    --table-min-fluid: clamp(1040px, 78vw, 1680px);
+    --compact-config-height: clamp(170px, 22vh, 310px);
+    --normal-config-height: clamp(210px, 26vh, 360px);
+}
+
+body {
+    font-size: clamp(13px, 0.78vw, 17px);
+}
+
+.page-shell {
+    width: 100%;
+    max-width: min(100vw, 2400px);
+    padding: var(--page-pad-fluid);
+    gap: var(--gap-fluid);
+}
+
+.topbar {
+    gap: clamp(10px, 0.9vw, 22px);
+    padding: clamp(10px, 0.75vw, 18px) clamp(12px, 1vw, 26px);
+    border-radius: clamp(18px, 1.2vw, 30px);
+}
+
+.eyebrow {
+    font-size: clamp(10px, 0.56vw, 14px);
+}
+
+h1 {
+    font-size: clamp(18px, 1.15vw, 30px);
+}
+
+h2 {
+    font-size: clamp(16px, 0.95vw, 24px);
+}
+
+h3 {
+    font-size: clamp(14px, 0.78vw, 19px);
+}
+
+.app-layout {
+    grid-template-columns: var(--left-col-fluid) minmax(0, 1fr);
+    gap: var(--gap-fluid);
+}
+
+.left-scroll,
+.right-scroll-shell {
+    padding: var(--card-pad-fluid);
+    gap: var(--gap-fluid);
+}
+
+.setup-card,
+.config-card,
+.stat-card,
+.part-score-card,
+.total-card,
+.restore-section {
+    padding: var(--card-pad-fluid);
+    border-radius: clamp(15px, 0.95vw, 24px);
+}
+
+.panel,
+.table-wrap,
+.modal-card {
+    border-radius: clamp(18px, 1.15vw, 30px);
+}
+
+.panel-note {
+    font-size: clamp(11px, 0.64vw, 15px);
+}
+
+.field {
+    gap: clamp(4px, 0.35vw, 8px);
+}
+
+.field span,
+.field-title {
+    font-size: clamp(11px, 0.64vw, 15px);
+}
+
+input,
+select {
+    min-height: var(--field-height-fluid);
+    padding: var(--input-pad-y-fluid) var(--input-pad-x-fluid);
+    border-radius: clamp(10px, 0.72vw, 16px);
+}
+
+.btn {
+    padding: clamp(9px, 0.62vw, 15px) clamp(12px, 0.8vw, 20px);
+    border-radius: clamp(12px, 0.78vw, 18px);
+    font-size: clamp(13px, 0.76vw, 17px);
+}
+
+.mini-btn {
+    padding: clamp(6px, 0.42vw, 10px) clamp(9px, 0.58vw, 14px);
+    font-size: clamp(11px, 0.62vw, 14px);
+}
+
+.icon-btn {
+    padding: clamp(7px, 0.5vw, 12px) clamp(9px, 0.62vw, 14px);
+    font-size: clamp(12px, 0.68vw, 15px);
+}
+
+.grid,
+.action-row,
+.mini-actions,
+.toolbar,
+.compact-export-actions,
+.export-control,
+.stats-grid,
+.parts-config-list {
+    gap: var(--gap-fluid);
+}
+
+.right-top-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(var(--stat-col-fluid), 0.8fr);
+    gap: var(--gap-fluid);
+}
+
+.config-card {
+    max-height: var(--normal-config-height);
+}
+
+.parts-config-list {
+    grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 18vw, 420px), 1fr));
+}
+
+.part-config-row {
+    grid-template-columns: minmax(96px, 1fr) clamp(68px, 4.8vw, 96px) clamp(72px, 5vw, 104px) clamp(56px, 4.2vw, 78px);
+    gap: clamp(6px, 0.45vw, 10px);
+    padding: clamp(7px, 0.5vw, 11px);
+}
+
+.part-config-row input {
+    min-height: clamp(31px, 1.9vw, 40px);
+    padding: clamp(6px, 0.42vw, 10px) clamp(8px, 0.5vw, 12px);
+}
+
+.part-score-card,
+.total-card {
+    grid-template-columns: minmax(0, 1fr) clamp(96px, 6.5vw, 140px) clamp(78px, 5vw, 110px);
+    gap: var(--gap-fluid);
+}
+
+.part-score-card h3 {
+    font-size: clamp(14px, 0.78vw, 18px);
+}
+
+.part-score-card p,
+.score-box span,
+.total-card span,
+.stat-card span {
+    font-size: clamp(11px, 0.62vw, 14px);
+}
+
+.score-box strong,
+.total-card strong,
+.stat-card strong {
+    font-size: clamp(18px, 1.05vw, 26px);
+}
+
+.table-section-head {
+    margin-top: clamp(8px, 0.62vw, 16px);
+    margin-bottom: clamp(7px, 0.55vw, 14px);
+}
+
+.small-field {
+    min-width: clamp(135px, 8.2vw, 190px);
+}
+
+.search-field {
+    min-width: clamp(200px, 13vw, 320px);
+}
+
+.score-sheet-field {
+    min-width: clamp(200px, 13vw, 330px);
+}
+
+.export-field {
+    min-width: clamp(220px, 15vw, 360px);
+    max-width: clamp(280px, 20vw, 460px);
+}
+
+table {
+    min-width: var(--table-min-fluid);
+}
+
+th,
+td {
+    padding: clamp(9px, 0.62vw, 16px) clamp(8px, 0.55vw, 14px);
+    font-size: clamp(12px, 0.72vw, 16px);
+}
+
+th {
+    font-size: clamp(12px, 0.68vw, 15px);
+}
+
+.total-pill {
+    min-width: clamp(58px, 4.2vw, 88px);
+    padding: clamp(6px, 0.42vw, 10px) clamp(8px, 0.58vw, 14px);
+}
+
+.empty-state {
+    padding: clamp(24px, 2vw, 48px) clamp(14px, 1vw, 28px);
+}
+
+.roster-list-scroll {
+    max-height: clamp(150px, 18vh, 280px);
+    min-height: clamp(110px, 12vh, 180px);
+}
+
+.roster-list-row {
+    grid-template-columns: clamp(30px, 2.1vw, 44px) minmax(0, 1fr) auto auto;
+    gap: clamp(5px, 0.42vw, 10px);
+    padding: clamp(6px, 0.45vw, 10px);
+}
+
+.roster-input,
+.roster-date-input {
+    min-height: clamp(30px, 1.9vw, 40px);
+}
+
+.roster-score-input {
+    max-width: clamp(76px, 5vw, 110px);
+}
+
+.modal-backdrop {
+    padding: clamp(12px, 1vw, 28px);
+}
+
+.modal-card {
+    width: min(1440px, 96vw);
+}
+
+.modal-head,
+.restore-toolbar {
+    padding: clamp(12px, 0.9vw, 22px) clamp(14px, 1.05vw, 26px);
+}
+
+.restore-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(clamp(320px, 24vw, 520px), 0.78fr);
+    gap: var(--gap-fluid);
+    padding: var(--card-pad-fluid);
+}
+
+.restore-table {
+    min-width: clamp(900px, 70vw, 1400px);
+}
+
+/* Keep the desktop two-column app layout on most laptops.
+   Only stack when the viewport is truly too narrow for productive desktop use. */
+@media (min-width: 1100px) {
+    html,
+    body {
+        overflow: hidden;
+    }
+
+    .page-shell {
+        height: 100vh;
+        min-height: 0;
+    }
+
+    .app-layout {
+        grid-template-columns: var(--left-col-fluid) minmax(0, 1fr);
+    }
+
+    .left-panel,
+    .right-panel {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .left-scroll,
+    .right-scroll-shell {
+        height: 100%;
+        overflow: auto;
+    }
+
+    .right-scroll-shell {
+        overflow: hidden;
+    }
+
+    .right-top-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(var(--stat-col-fluid), 0.8fr);
+    }
+}
+
+@media (max-width: 1390px) and (min-width: 1100px) {
+    :root {
+        --left-col-fluid: clamp(330px, 25vw, 390px);
+        --stat-col-fluid: clamp(280px, 22vw, 360px);
+        --compact-config-height: clamp(150px, 20vh, 260px);
+        --normal-config-height: clamp(180px, 24vh, 300px);
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar-actions {
+        max-width: min(68vw, 920px);
+    }
+
+    .export-control {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .export-field {
+        min-width: clamp(210px, 18vw, 280px);
+    }
+
+    .right-top-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
+    }
+
+    .parts-config-list {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .part-config-row {
+        grid-template-columns: minmax(88px, 1fr) 64px 68px 54px;
+    }
+}
+
+@media (min-width: 2100px) {
+    :root {
+        --left-col-fluid: clamp(500px, 22vw, 620px);
+        --stat-col-fluid: clamp(480px, 22vw, 620px);
+        --table-min-fluid: clamp(1500px, 76vw, 2100px);
+    }
+
+    .page-shell {
+        max-width: min(96vw, 2600px);
+    }
+
+    .config-card {
+        max-height: clamp(250px, 24vh, 420px);
+    }
+}
+
+@media (max-height: 780px) and (min-width: 1100px) {
+    :root {
+        --card-pad-fluid: clamp(8px, 0.55vw, 12px);
+        --gap-fluid: clamp(6px, 0.45vw, 10px);
+        --normal-config-height: clamp(150px, 22vh, 240px);
+    }
+
+    .topbar {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .config-card {
+        max-height: var(--normal-config-height);
+    }
+
+    th,
+    td {
+        padding-top: clamp(7px, 0.5vw, 10px);
+        padding-bottom: clamp(7px, 0.5vw, 10px);
+    }
+}
+
+@media (max-width: 1099px) {
+    html,
+    body {
+        overflow: auto;
+    }
+
+    .page-shell {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .app-layout,
+    .right-top-grid,
+    .restore-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel,
+    .right-panel,
+    .left-scroll,
+    .right-scroll-shell {
+        height: auto;
+    }
+
+    .left-scroll,
+    .right-scroll-shell {
+        overflow: visible;
+    }
+
+    .config-card {
+        max-height: none;
+    }
+
+    .table-wrap {
+        min-height: 440px;
+    }
+}
+
+
+/* v2.0.10 - Optimize score list table for PC/laptop screens
+   Goal: keep filters/search on one row and remove horizontal scrolling from the score table. */
+:root {
+    --left-col-fluid: clamp(330px, 22vw, 500px);
+    --stat-col-fluid: clamp(300px, 22vw, 480px);
+    --table-min-fluid: 0px;
+}
+
+.table-section-head {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 2.35fr);
+    align-items: end;
+    gap: clamp(8px, 0.65vw, 14px);
+    margin-top: clamp(6px, 0.45vw, 12px);
+    margin-bottom: clamp(6px, 0.45vw, 10px);
+}
+
+.table-section-head > div:first-child {
+    min-width: 0;
+}
+
+.table-section-head h2,
+.table-section-head .panel-note {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table-section-head .panel-note {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.toolbar {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns:
+        minmax(116px, 0.9fr)
+        minmax(88px, 0.62fr)
+        minmax(170px, 1.22fr)
+        minmax(132px, 0.95fr)
+        minmax(170px, 1.22fr);
+    gap: clamp(6px, 0.45vw, 10px);
+    align-items: end;
+    justify-content: stretch;
+}
+
+.toolbar .field,
+.small-field,
+.search-field,
+.score-sheet-field {
+    min-width: 0 !important;
+    width: 100%;
+}
+
+.toolbar input,
+.toolbar select {
+    min-width: 0;
+    width: 100%;
+}
+
+.table-wrap {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#scoreTable {
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+}
+
+#scoreTable th,
+#scoreTable td {
+    padding: clamp(7px, 0.45vw, 11px) clamp(5px, 0.36vw, 9px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#scoreTable th:nth-child(1),
+#scoreTable td:nth-child(1) {
+    width: clamp(42px, 3.2vw, 58px);
+}
+
+#scoreTable th:nth-child(2),
+#scoreTable td:nth-child(2) {
+    width: clamp(150px, 13vw, 260px);
+}
+
+/* Status columns: Vắng / Đã làm bù / Trạng thái */
+#scoreTable th:nth-child(3),
+#scoreTable td:nth-child(3),
+#scoreTable th:nth-child(4),
+#scoreTable td:nth-child(4) {
+    width: clamp(58px, 5vw, 92px);
+}
+
+#scoreTable th:last-child,
+#scoreTable td:last-child {
+    width: clamp(108px, 8.4vw, 150px);
+}
+
+#scoreTable .roster-name-cell {
+    min-width: 0;
+    width: auto;
+    font-weight: 850;
+}
+
+#scoreTable .roster-input,
+#scoreTable .roster-score-input {
+    width: 100%;
+    min-width: 0;
+    max-width: clamp(66px, 5vw, 96px);
+    padding-left: clamp(4px, 0.3vw, 8px);
+    padding-right: clamp(4px, 0.3vw, 8px);
+}
+
+#scoreTable .roster-check {
+    width: 16px;
+    height: 16px;
+}
+
+#scoreTable .total-pill,
+#scoreTable .roster-row-total {
+    min-width: 0;
+    width: auto;
+    padding-left: clamp(5px, 0.35vw, 9px);
+    padding-right: clamp(5px, 0.35vw, 9px);
+}
+
+#scoreTable .row-actions,
+#scoreTable .roster-actions {
+    gap: clamp(3px, 0.28vw, 6px);
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+#scoreTable .row-actions .icon-btn,
+#scoreTable .roster-actions .icon-btn {
+    padding: clamp(5px, 0.35vw, 8px) clamp(6px, 0.42vw, 10px);
+    font-size: clamp(11px, 0.62vw, 13px);
+    white-space: nowrap;
+}
+
+.right-scroll-shell {
+    gap: clamp(6px, 0.5vw, 10px);
+}
+
+@media (max-width: 1500px) and (min-width: 1100px) {
+    .table-section-head {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .toolbar {
+        grid-template-columns:
+            minmax(112px, 0.9fr)
+            minmax(82px, 0.62fr)
+            minmax(150px, 1.2fr)
+            minmax(120px, 0.95fr)
+            minmax(150px, 1.2fr);
+    }
+
+    #scoreTable th,
+    #scoreTable td {
+        font-size: clamp(11px, 0.72vw, 13px);
+    }
+
+    #scoreTable th:nth-child(2),
+    #scoreTable td:nth-child(2) {
+        width: clamp(130px, 12vw, 210px);
+    }
+}
+
+@media (min-width: 2100px) {
+    :root {
+        --left-col-fluid: clamp(430px, 20vw, 580px);
+        --stat-col-fluid: clamp(420px, 20vw, 580px);
+        --table-min-fluid: 0px;
+    }
+}
